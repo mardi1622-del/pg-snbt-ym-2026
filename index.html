@@ -318,7 +318,7 @@
               <input
                 id="searchInput"
                 type="text"
-                placeholder="Misal: Kedokteran, UI, UGM, Informatika..."
+                placeholder="Misal: Kedokteran, UNJA, UI, UGM, Informatika..."
                 class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white pl-10 pr-9 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-ymNavy-800 focus:border-ymNavy-800 transition"
               />
               <button
@@ -696,15 +696,12 @@
         if (typeof rawValue === 'number') {
           return Number.isFinite(rawValue) ? rawValue : NaN;
         }
-        // Ubah koma menjadi titik, buang spasi berlebih
         let cleaned = String(rawValue).trim().replace(/\s+/g, '');
         if (!cleaned) return NaN;
 
-        // Jika mengandung koma dan tidak ada titik (misal "762,62"), ganti koma dengan titik
         if (cleaned.includes(',') && !cleaned.includes('.')) {
           cleaned = cleaned.replace(',', '.');
         } else if (cleaned.includes(',') && cleaned.includes('.')) {
-          // Antisipasi format ribuan + desimal
           cleaned = cleaned.replace(/,/g, '');
         }
 
@@ -714,7 +711,8 @@
       }
 
       function formatScore(num) {
-        if (typeof num !== 'number' || !Number.isFinite(num)) return '0.00';
+        if (typeof num !== 'number' || !Number.isFinite(num)) return '-';
+        if (num <= 0) return '-';
         return num.toFixed(2);
       }
 
@@ -724,6 +722,19 @@
         return `${sign}${diff.toFixed(2)}`;
       }
 
+      function normalizePtnName(rawPtn) {
+        return String(rawPtn || '')
+          .replace(/\s+/g, ' ')
+          .trim()
+          .toUpperCase();
+      }
+
+      function normalizeProdiName(rawProdi) {
+        return String(rawProdi || '')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
       function normalizeJenjang(rawJenjang) {
         const val = String(rawJenjang || '').trim().toUpperCase();
         if (!val) return 'S1';
@@ -731,6 +742,66 @@
         if (val.includes('D3') || val.includes('DIPLOMA III') || val.includes('D-III')) return 'D3';
         if (val.includes('S1') || val.includes('SARJANA')) return 'S1';
         return val;
+      }
+
+      function isHeaderRowText(ptn, prodi) {
+        const uPtn = ptn.toUpperCase();
+        const uProdi = prodi.toUpperCase();
+        return (
+          uPtn === 'UNIVERSITAS' ||
+          uPtn === 'PTN' ||
+          uPtn === 'PERGURUAN TINGGI' ||
+          uPtn === 'NAMA PTN' ||
+          uPtn === 'NO' ||
+          uProdi === 'JURUSAN' ||
+          uProdi === 'PRODI' ||
+          uProdi === 'PROGRAM STUDI'
+        );
+      }
+
+      function detectColumnIndices(headerLabels, sampleRowValues) {
+        const cols = (headerLabels || []).map((h) => String(h || '').replace(/\s+/g, ' ').trim().toUpperCase());
+        const hasAnyLabel = cols.some((c) => c.length > 0);
+
+        let ptnIdx = cols.findIndex((h) =>
+          h.includes('UNIVERSITAS') || h === 'PTN' || h.includes('PERGURUAN') || h.includes('KAMPUS')
+        );
+        let prodiIdx = cols.findIndex((h) =>
+          h.includes('JURUSAN') || h.includes('PRODI') || h.includes('PROGRAM STUDI')
+        );
+        let scoreIdx = cols.findIndex((h) =>
+          h.includes('SKOR') || h.includes('PASSING') || h === 'PG' || h.includes('NILAI') || h.includes('RERATA')
+        );
+        let jenjangIdx = cols.findIndex((h) => h.includes('JENJANG') || h.includes('PROGRAM'));
+
+        // Jika label kolom kosong, coba deteksi dari isi baris contoh pertama
+        if (!hasAnyLabel && Array.isArray(sampleRowValues) && sampleRowValues.length > 0) {
+          if (ptnIdx === -1) {
+            ptnIdx = sampleRowValues.findIndex((v) => {
+              const s = String(v || '').trim().toUpperCase();
+              return s.includes('UNIVERSITAS') || s.includes('INSTITUT') || s.includes('POLITEKNIK') || /\([A-Z]{2,8}\)/.test(s);
+            });
+          }
+          if (scoreIdx === -1) {
+            scoreIdx = sampleRowValues.findIndex((v) => {
+              const n = parseDecimalScore(v);
+              return Number.isFinite(n) && n > 100 && n < 1200;
+            });
+          }
+          if (jenjangIdx === -1) {
+            jenjangIdx = sampleRowValues.findIndex((v) => {
+              const s = String(v || '').trim().toUpperCase();
+              return s === 'S1' || s === 'D4' || s === 'D3' || s.includes('SARJANA');
+            });
+          }
+        }
+
+        if (ptnIdx === -1) ptnIdx = 0;
+        if (prodiIdx === -1) prodiIdx = ptnIdx === 0 ? 1 : 0;
+        if (scoreIdx === -1) scoreIdx = 2;
+        if (jenjangIdx === -1) jenjangIdx = 3;
+
+        return { ptnIdx, prodiIdx, scoreIdx, jenjangIdx };
       }
 
       // -------------------------------------------------------------------
@@ -756,58 +827,42 @@
 
       function mapRowsFromGvizJson(gvizObj, sourcePrefix) {
         const table = gvizObj && gvizObj.table;
-        if (!table || !Array.isArray(table.rows)) return [];
+        if (!table || !Array.isArray(table.rows) || table.rows.length === 0) return [];
 
-        const cols = (table.cols || []).map((c) => String(c.label || '').trim().toUpperCase());
+        const cols = (table.cols || []).map((c) => String(c.label || '').trim());
+        const extractRowVals = (row) =>
+          (row.c || []).map((cell) => {
+            if (!cell) return '';
+            if (cell.v !== null && cell.v !== undefined) return cell.v;
+            if (cell.f !== null && cell.f !== undefined) return cell.f;
+            return '';
+          });
 
-        // Deteksi indeks kolom secara dinamis berdasarkan header
-        let ptnIdx = cols.findIndex((h) => h.includes('UNIVERSITAS') || h === 'PTN' || h.includes('PERGURUAN'));
-        let prodiIdx = cols.findIndex((h) => h.includes('JURUSAN') || h.includes('PRODI') || h.includes('PROGRAM STUDI'));
-        let scoreIdx = cols.findIndex((h) => h.includes('SKOR') || h.includes('PASSING') || h.includes('PG') || h.includes('NILAI'));
-        let jenjangIdx = cols.findIndex((h) => h.includes('JENJANG'));
-
-        // Default fallback posisi kolom sesuai struktur spreadsheet:
-        // Col 0: UNIVERSITAS/PTN, Col 1: JURUSAN/PROGRAM STUDI, Col 2: SKOR SNBT, Col 3: JENJANG
-        if (ptnIdx === -1) ptnIdx = 0;
-        if (prodiIdx === -1) prodiIdx = 1;
-        if (scoreIdx === -1) scoreIdx = 2;
-        if (jenjangIdx === -1) jenjangIdx = 3;
+        const firstRowVals = extractRowVals(table.rows[0]);
+        const { ptnIdx, prodiIdx, scoreIdx, jenjangIdx } = detectColumnIndices(cols, firstRowVals);
 
         const results = [];
 
         table.rows.forEach((row, idx) => {
-          const cells = row.c || [];
-          const getCellVal = (i) => {
-            const cell = cells[i];
-            if (!cell) return '';
-            // Gunakan cell.f (formatted string) jika ada untuk skor desimal asli, atau cell.v
-            if (cell.v !== null && cell.v !== undefined) return cell.v;
-            if (cell.f !== null && cell.f !== undefined) return cell.f;
-            return '';
-          };
+          const vals = extractRowVals(row);
+          const rawPtn = normalizePtnName(vals[ptnIdx]);
+          const rawProdi = normalizeProdiName(vals[prodiIdx]);
+          const rawScore = vals[scoreIdx];
+          const rawJenjang = String(vals[jenjangIdx] || '').trim();
 
-          const rawPtn = String(getCellVal(ptnIdx)).trim();
-          const rawProdi = String(getCellVal(prodiIdx)).trim();
-          const rawScore = getCellVal(scoreIdx);
-          const rawJenjang = String(getCellVal(jenjangIdx)).trim();
-
-          // Lewati baris header duplikat atau baris kosong
           if (!rawPtn || !rawProdi) return;
-          const upperPtn = rawPtn.toUpperCase();
-          if (upperPtn === 'UNIVERSITAS' || upperPtn === 'PTN') return;
+          if (isHeaderRowText(rawPtn, rawProdi)) return;
 
           const parsedScore = parseDecimalScore(rawScore);
-          if (!Number.isFinite(parsedScore) || parsedScore <= 0) return;
-
-          const jenjang = normalizeJenjang(rawJenjang);
+          const validScore = Number.isFinite(parsedScore) && parsedScore > 0 ? parsedScore : 0;
 
           results.push({
-            id: `${sourcePrefix}-${idx}-${rawPtn}-${rawProdi}`.replace(/\s+/g, '_').toLowerCase(),
+            id: `${sourcePrefix}-${idx}-${rawPtn}-${rawProdi}`.replace(/[^a-zA-Z0-9_-]+/g, '_').toLowerCase(),
             ptn: rawPtn,
             prodi: rawProdi,
-            jenjang,
-            pgValue: parsedScore,
-            pgFormatted: formatScore(parsedScore),
+            jenjang: normalizeJenjang(rawJenjang),
+            pgValue: validScore,
+            pgFormatted: validScore > 0 ? formatScore(validScore) : '-',
             source: sourcePrefix
           });
         });
@@ -815,7 +870,6 @@
         return results;
       }
 
-      // Parser CSV sederhana & tangguh (menangani tanda kutip dan koma di dalam nama prodi)
       function parseCsvText(csvText) {
         const rows = [];
         let currentRow = [];
@@ -868,36 +922,30 @@
         const rows = parseCsvText(csvText);
         if (rows.length <= 1) return [];
 
-        const headers = rows[0].map((h) => String(h || '').trim().toUpperCase());
-        let ptnIdx = headers.findIndex((h) => h.includes('UNIVERSITAS') || h === 'PTN');
-        let prodiIdx = headers.findIndex((h) => h.includes('JURUSAN') || h.includes('PRODI'));
-        let scoreIdx = headers.findIndex((h) => h.includes('SKOR') || h.includes('PG'));
-        let jenjangIdx = headers.findIndex((h) => h.includes('JENJANG'));
-
-        if (ptnIdx === -1) ptnIdx = 0;
-        if (prodiIdx === -1) prodiIdx = 1;
-        if (scoreIdx === -1) scoreIdx = 2;
-        if (jenjangIdx === -1) jenjangIdx = 3;
+        const sampleRow = rows.length > 1 ? rows[1] : rows[0];
+        const { ptnIdx, prodiIdx, scoreIdx, jenjangIdx } = detectColumnIndices(rows[0], sampleRow);
 
         const results = [];
         for (let r = 1; r < rows.length; r++) {
           const cols = rows[r];
-          const rawPtn = String(cols[ptnIdx] || '').trim();
-          const rawProdi = String(cols[prodiIdx] || '').trim();
+          const rawPtn = normalizePtnName(cols[ptnIdx]);
+          const rawProdi = normalizeProdiName(cols[prodiIdx]);
           const rawScore = cols[scoreIdx];
           const rawJenjang = String(cols[jenjangIdx] || '').trim();
 
           if (!rawPtn || !rawProdi) continue;
+          if (isHeaderRowText(rawPtn, rawProdi)) continue;
+
           const parsedScore = parseDecimalScore(rawScore);
-          if (!Number.isFinite(parsedScore) || parsedScore <= 0) continue;
+          const validScore = Number.isFinite(parsedScore) && parsedScore > 0 ? parsedScore : 0;
 
           results.push({
-            id: `${sourcePrefix}-csv-${r}-${rawPtn}-${rawProdi}`.replace(/\s+/g, '_').toLowerCase(),
+            id: `${sourcePrefix}-csv-${r}-${rawPtn}-${rawProdi}`.replace(/[^a-zA-Z0-9_-]+/g, '_').toLowerCase(),
             ptn: rawPtn,
             prodi: rawProdi,
             jenjang: normalizeJenjang(rawJenjang),
-            pgValue: parsedScore,
-            pgFormatted: formatScore(parsedScore),
+            pgValue: validScore,
+            pgFormatted: validScore > 0 ? formatScore(validScore) : '-',
             source: sourcePrefix
           });
         }
@@ -907,7 +955,6 @@
       async function fetchSheetData(sheetName, sourcePrefix) {
         const { jsonUrl, csvUrl } = buildGvizUrls(sheetName);
 
-        // 1. Coba endpoint gviz JSON terlebih dahulu
         try {
           const res = await fetch(jsonUrl, { cache: 'no-store' });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -919,7 +966,6 @@
           console.warn(`Gagal memuat JSON gviz untuk sheet "${sheetName}", mencoba fallback CSV...`, errJson);
         }
 
-        // 2. Fallback ke endpoint CSV export
         const resCsv = await fetch(csvUrl, { cache: 'no-store' });
         if (!resCsv.ok) throw new Error(`CSV HTTP ${resCsv.status}`);
         const csvText = await resCsv.text();
@@ -933,13 +979,16 @@
       function normalizeFallbackList(list, sourcePrefix) {
         return list.map((item, idx) => {
           const score = parseDecimalScore(item.pg);
+          const validScore = Number.isFinite(score) && score > 0 ? score : 0;
+          const ptn = normalizePtnName(item.ptn);
+          const prodi = normalizeProdiName(item.prodi);
           return {
-            id: `${sourcePrefix}-offline-${idx}-${item.ptn}-${item.prodi}`.replace(/\s+/g, '_').toLowerCase(),
-            ptn: item.ptn,
-            prodi: item.prodi,
+            id: `${sourcePrefix}-offline-${idx}-${ptn}-${prodi}`.replace(/[^a-zA-Z0-9_-]+/g, '_').toLowerCase(),
+            ptn,
+            prodi,
             jenjang: normalizeJenjang(item.jenjang),
-            pgValue: Number.isFinite(score) ? score : 0,
-            pgFormatted: formatScore(Number.isFinite(score) ? score : 0),
+            pgValue: validScore,
+            pgFormatted: validScore > 0 ? formatScore(validScore) : '-',
             source: sourcePrefix
           };
         });
@@ -1236,6 +1285,14 @@
         if (typeof studentScore !== 'number' || !Number.isFinite(studentScore)) {
           return null;
         }
+        if (!pgValue || pgValue <= 0) {
+          return {
+            diff: NaN,
+            label: 'Skor Belum Ada',
+            badgeClass: 'bg-slate-100 text-slate-600 border-slate-200',
+            diffClass: 'text-slate-400'
+          };
+        }
         const diff = studentScore - pgValue;
         if (diff >= 0) {
           return {
@@ -1300,7 +1357,9 @@
         dom.statCount.textContent = rows.length.toLocaleString('id-ID');
         dom.resultCountPill.textContent = `${rows.length.toLocaleString('id-ID')} prodi`;
 
-        if (rows.length === 0) {
+        const scoredRows = rows.filter((r) => typeof r.pgValue === 'number' && r.pgValue > 0);
+
+        if (scoredRows.length === 0) {
           dom.statAvg.textContent = '0.00';
           dom.statMax.textContent = '0.00';
           dom.statMaxDetail.textContent = '-';
@@ -1310,17 +1369,17 @@
         }
 
         let sum = 0;
-        let maxItem = rows[0];
-        let minItem = rows[0];
+        let maxItem = scoredRows[0];
+        let minItem = scoredRows[0];
 
-        for (let i = 0; i < rows.length; i++) {
-          const item = rows[i];
+        for (let i = 0; i < scoredRows.length; i++) {
+          const item = scoredRows[i];
           sum += item.pgValue;
           if (item.pgValue > maxItem.pgValue) maxItem = item;
           if (item.pgValue < minItem.pgValue) minItem = item;
         }
 
-        dom.statAvg.textContent = formatScore(sum / rows.length);
+        dom.statAvg.textContent = (sum / scoredRows.length).toFixed(2);
         dom.statMax.textContent = maxItem.pgFormatted;
         dom.statMaxDetail.textContent = `${maxItem.prodi} • ${maxItem.ptn}`;
         dom.statMin.textContent = minItem.pgFormatted;
@@ -1363,7 +1422,9 @@
           let statusHtml = '<span class="text-slate-400 text-xs">Isi skor TO</span>';
 
           if (opp) {
-            diffHtml = `<span class="font-mono text-xs sm:text-sm ${opp.diffClass}">${formatDiff(opp.diff)}</span>`;
+            diffHtml = Number.isFinite(opp.diff)
+              ? `<span class="font-mono text-xs sm:text-sm ${opp.diffClass}">${formatDiff(opp.diff)}</span>`
+              : `<span class="text-slate-400 text-xs">-</span>`;
             statusHtml = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ${opp.badgeClass}">${opp.label}</span>`;
           }
 
@@ -1404,7 +1465,6 @@
 
         dom.pgTableBody.appendChild(fragment);
 
-        // Update pagination info & Load More bar
         dom.paginationInfoText.textContent = `Menampilkan ${visibleRows.length.toLocaleString('id-ID')} dari ${rows.length.toLocaleString('id-ID')} prodi`;
 
         if (rows.length > visibleRows.length) {
@@ -1441,7 +1501,7 @@
         const fragment = document.createDocumentFragment();
         state.targets.forEach((item, idx) => {
           const opp = evaluateOpportunity(state.studentScore, item.pgValue);
-          const oppHtml = opp
+          const oppHtml = opp && Number.isFinite(opp.diff)
             ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ${opp.badgeClass}">${opp.label} (${formatDiff(opp.diff)})</span>`
             : `<span class="text-xs text-slate-500">Isi Skor Try Out Kamu untuk melihat selisih poin</span>`;
 
@@ -1518,13 +1578,13 @@
 
         const lines = [
           '*KONSULTASI TARGET SNBT — BIMBEL YM*',
-          state.studentScore !== null ? `Skor Try Out Saat Ini: *${formatScore(state.studentScore)}*` : 'Skor Try Out Saat Ini: _(Belum diisi)_',
+          state.studentScore !== null ? `Skor Try Out Saat Ini: *${state.studentScore.toFixed(2)}*` : 'Skor Try Out Saat Ini: _(Belum diisi)_',
           ''
         ];
 
         state.targets.forEach((item, idx) => {
           const opp = evaluateOpportunity(state.studentScore, item.pgValue);
-          const statusLine = opp ? ` | Status: ${opp.label} (${formatDiff(opp.diff)})` : '';
+          const statusLine = opp && Number.isFinite(opp.diff) ? ` | Status: ${opp.label} (${formatDiff(opp.diff)})` : '';
           lines.push(`*Pilihan ${idx + 1}:* ${item.prodi} (${item.jenjang})`);
           lines.push(`PTN: ${item.ptn}`);
           lines.push(`Passing Grade: *${item.pgFormatted}*${statusLine}`);
@@ -1534,7 +1594,6 @@
         lines.push('_Dicetak dari Portal Passing Grade SNBT Bimbel YM_');
         const messageText = lines.join('\n');
 
-        // Gunakan document.execCommand('copy') agar kompatibel penuh di dalam iframe maupun browser mobile
         const textarea = document.createElement('textarea');
         textarea.value = messageText;
         textarea.style.position = 'fixed';
@@ -1595,7 +1654,6 @@
           }
         });
 
-        // Switch Tabs
         dom.tabPg2026.addEventListener('click', () => {
           if (state.mode !== 'PG_2026') {
             state.mode = 'PG_2026';
@@ -1614,7 +1672,6 @@
           }
         });
 
-        // Search
         dom.searchInput.addEventListener('input', (e) => {
           state.searchQuery = e.target.value;
           state.visibleLimit = PAGE_SIZE;
@@ -1631,7 +1688,6 @@
           dom.searchInput.focus();
         });
 
-        // Filters & Sort
         dom.ptnFilter.addEventListener('change', (e) => {
           state.selectedPtn = e.target.value;
           state.visibleLimit = PAGE_SIZE;
@@ -1650,7 +1706,6 @@
           renderAll();
         });
 
-        // Try-Out Score Simulator
         dom.studentScoreInput.addEventListener('input', (e) => {
           const raw = e.target.value;
           dom.clearScoreBtn.classList.toggle('hidden', raw.trim().length === 0);
@@ -1665,7 +1720,7 @@
           const parsed = parseDecimalScore(raw);
           if (Number.isFinite(parsed) && parsed >= 0 && parsed <= 1200) {
             state.studentScore = parsed;
-            dom.activeScoreDisplay.textContent = formatScore(parsed);
+            dom.activeScoreDisplay.textContent = parsed.toFixed(2);
             dom.activeScoreBanner.classList.remove('hidden');
           } else {
             state.studentScore = null;
@@ -1682,7 +1737,6 @@
           renderAll();
         });
 
-        // Reset Filters
         const resetFilters = () => {
           state.searchQuery = '';
           state.selectedPtn = 'ALL';
@@ -1707,7 +1761,6 @@
         dom.resetAllFiltersBtn.addEventListener('click', resetFilters);
         dom.emptyResetBtn.addEventListener('click', resetFilters);
 
-        // Pagination Load More / Show All
         dom.loadMoreBtn.addEventListener('click', () => {
           state.visibleLimit += PAGE_SIZE;
           renderTable(getFilteredAndSortedData());
@@ -1719,7 +1772,6 @@
           renderTable(getFilteredAndSortedData());
         });
 
-        // Table Wishlist Toggle
         dom.pgTableBody.addEventListener('click', (e) => {
           const btn = e.target.closest('.toggle-target-btn');
           if (!btn) return;
@@ -1727,7 +1779,6 @@
           if (id) toggleTargetItem(id);
         });
 
-        // Wishlist Modal
         dom.openTargetModalBtn.addEventListener('click', () => {
           renderTargetModal();
           dom.targetModal.classList.remove('hidden');
