@@ -494,7 +494,7 @@
         <!-- Load More / Pagination Footer -->
         <div id="loadMoreContainer" class="hidden px-4 sm:px-6 py-4 bg-slate-50/80 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p id="loadMoreSummary" class="text-xs text-slate-600 font-medium">
-            Menampilkan 100 dari 2.632 program studi
+            Menampilkan 100 dari 2.726 program studi
           </p>
           <div class="flex items-center gap-2">
             <button
@@ -618,7 +618,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- 5. JAVASCRIPT: LIVE GOOGLE SHEETS FETCH + PARSER + APP LOGIC          -->
+  <!-- 5. JAVASCRIPT: LIVE GOOGLE SHEETS CSV + PARSER + APP LOGIC            -->
   <!-- ===================================================================== -->
   <script>
     (function () {
@@ -629,7 +629,7 @@
       // -------------------------------------------------------------------
       const SPREADSHEET_ID = '1PAifAs-cZiQw3XPCXLPF9bf8QAgBwO_UuRxMKIVAU08';
       const SHEET_PG_2026 = 'PG 2026';
-      const SHEET_KEDOKTERAN = 'Rumpun Kesehatan';
+      const SHEET_KESEHATAN = 'Rumpun Kesehatan';
 
       const REQUIRED_PIN = '2027PTN';
       const SESSION_AUTH_KEY = 'bimbel_ym_snbt_auth_live_2027ptn';
@@ -640,31 +640,24 @@
       // DATA FALLBACK OFFLINE (SAMPEL ASLI DARI SPREADSHEET JIKA OFFLINE)
       // -------------------------------------------------------------------
       const OFFLINE_FALLBACK_PG2026 = [
-        { ptn: 'INSTITUT TEKNOLOGI BANDUNG (ITB)', prodi: 'SEKOLAH TEKNIK ELEKTRO DAN INFORMATIKA (STEI) - KOMPUTASI', jenjang: 'S1', pg: '762,62' },
-        { ptn: 'UNIVERSITAS INDONESIA (UI)', prodi: 'PENDIDIKAN DOKTER', jenjang: 'S1', pg: '782,40' },
-        { ptn: 'UNIVERSITAS GADJAH MADA (UGM)', prodi: 'KEDOKTERAN', jenjang: 'S1', pg: '774,60' },
-        { ptn: 'UNIVERSITAS AIRLANGGA (UNAIR)', prodi: 'KEDOKTERAN', jenjang: 'S1', pg: '758,25' },
-        { ptn: 'UNIVERSITAS PADJADJARAN (UNPAD)', prodi: 'PENDIDIKAN DOKTER', jenjang: 'S1', pg: '751,40' },
-        { ptn: 'UNIVERSITAS DIPONEGORO (UNDIP)', prodi: 'KEDOKTERAN', jenjang: 'S1', pg: '736,80' },
-        { ptn: 'UNIVERSITAS BRAWIJAYA (UB)', prodi: 'KEDOKTERAN', jenjang: 'S1', pg: '734,10' },
-        { ptn: 'INSTITUT TEKNOLOGI SEPULUH NOPEMBER (ITS)', prodi: 'TEKNIK INFORMATIKA', jenjang: 'S1', pg: '731,75' },
-        { ptn: 'INSTITUT PERTANIAN BOGOR (IPB)', prodi: 'ILMU KOMPUTER', jenjang: 'S1', pg: '702,80' },
-        { ptn: 'UNIVERSITAS INDONESIA (UI)', prodi: 'ILMU KOMPUTER', jenjang: 'S1', pg: '754,90' },
-        { ptn: 'UNIVERSITAS GADJAH MADA (UGM)', prodi: 'TEKNOLOGI INFORMASI', jenjang: 'S1', pg: '744,30' },
-        { ptn: 'INSTITUT TEKNOLOGI BANDUNG (ITB)', prodi: 'SEKOLAH BISNIS DAN MANAJEMEN (SBM)', jenjang: 'S1', pg: '735,50' }
+        { ptn: 'UI', prodi: 'PENDIDIKAN DOKTER', jenjang: 'S1', pg: '695,68' },
+        { ptn: 'UGM', prodi: 'KEDOKTERAN', jenjang: 'S1', pg: '691' },
+        { ptn: 'UNAIR', prodi: 'KEDOKTERAN', jenjang: 'S1', pg: '689,81' },
+        { ptn: 'UNPAD', prodi: 'PENDIDIKAN DOKTER', jenjang: 'S1', pg: '703.23' },
+        { ptn: 'ITB', prodi: 'STEI-K', jenjang: 'S1', pg: '750.78' },
+        { ptn: 'ITS', prodi: 'TEKNIK INFORMATIKA', jenjang: 'S1', pg: '690,32' },
+        { ptn: 'IPB', prodi: 'ILMU KOMPUTER', jenjang: 'S1', pg: '672,00' }
       ];
 
-      const OFFLINE_FALLBACK_KEDOKTERAN = [
-        { ptn: 'UNIVERSITAS INDONESIA (UI)', prodi: 'PENDIDIKAN DOKTER', jenjang: 'S1', pg: '782,40' },
-        { ptn: 'UNIVERSITAS GADJAH MADA (UGM)', prodi: 'KEDOKTERAN', jenjang: 'S1', pg: '774,60' },
-        { ptn: 'UNIVERSITAS AIRLANGGA (UNAIR)', prodi: 'KEDOKTERAN', jenjang: 'S1', pg: '758,25' },
-        { ptn: 'UNIVERSITAS PADJADJARAN (UNPAD)', prodi: 'PENDIDIKAN DOKTER', jenjang: 'S1', pg: '751,40' },
-        { ptn: 'UNIVERSITAS INDONESIA (UI)', prodi: 'PENDIDIKAN DOKTER GIGI', jenjang: 'S1', pg: '746,85' },
-        { ptn: 'UNIVERSITAS GADJAH MADA (UGM)', prodi: 'KEDOKTERAN GIGI', jenjang: 'S1', pg: '738,90' },
-        { ptn: 'UNIVERSITAS DIPONEGORO (UNDIP)', prodi: 'KEDOKTERAN', jenjang: 'S1', pg: '736,80' },
-        { ptn: 'UNIVERSITAS BRAWIJAYA (UB)', prodi: 'KEDOKTERAN', jenjang: 'S1', pg: '734,10' },
-        { ptn: 'UNIVERSITAS SEBELAS MARET (UNS)', prodi: 'KEDOKTERAN', jenjang: 'S1', pg: '726,50' },
-        { ptn: 'UNIVERSITAS UDAYANA (UNUD)', prodi: 'KEDOKTERAN', jenjang: 'S1', pg: '718,55' }
+      const OFFLINE_FALLBACK_KESEHATAN = [
+        { ptn: 'IPB', prodi: 'KEDOKTERAN', jenjang: 'S1', pg: '703,82' },
+        { ptn: 'UI', prodi: 'PENDIDIKAN DOKTER', jenjang: 'S1', pg: '695,68' },
+        { ptn: 'UB', prodi: 'KEDOKTERAN', jenjang: 'S1', pg: '693.11' },
+        { ptn: 'UGM', prodi: 'KEDOKTERAN', jenjang: 'S1', pg: '691' },
+        { ptn: 'UNAIR', prodi: 'KEDOKTERAN', jenjang: 'S1', pg: '689,81' },
+        { ptn: 'UGM', prodi: 'PSIKOLOGI', jenjang: 'S1', pg: '681' },
+        { ptn: 'ITS', prodi: 'KEDOKTERAN', jenjang: 'S1', pg: '667,20' },
+        { ptn: 'UNDIP', prodi: 'KEDOKTERAN', jenjang: 'S1', pg: '664,90' }
       ];
 
       // -------------------------------------------------------------------
@@ -689,7 +682,7 @@
       };
 
       // -------------------------------------------------------------------
-      // PARSER ANGKA SKOR (MENANGANI KOMA, TITIK, NBSP, DAN FORMAT TEKS)
+      // PARSER ANGKA SKOR (MENANGANI KOMA "703,82", TITIK "693.11", BULAT "691")
       // -------------------------------------------------------------------
       function parseDecimalScore(rawValue) {
         if (rawValue === null || rawValue === undefined) return NaN;
@@ -775,171 +768,14 @@
           uPtn === 'NO' ||
           uProdi === 'JURUSAN' ||
           uProdi === 'PRODI' ||
-          uProdi === 'PROGRAM STUDI'
+          uProdi === 'PROGRAM STUDI' ||
+          uProdi === 'JURUSAN/PROGRAM STUDI'
         );
-      }
-
-      function detectColumnIndices(headerLabels, sampleRowValues) {
-        const cols = (headerLabels || []).map((h) =>
-          String(h || '').replace(/\u00A0/g, ' ').replace(/\s+/g, ' ').trim().toUpperCase()
-        );
-        const hasAnyLabel = cols.some((c) => c.length > 0);
-
-        let ptnIdx = cols.findIndex((h) =>
-          h.includes('UNIVERSITAS') || h === 'PTN' || h.includes('PERGURUAN') || h.includes('KAMPUS')
-        );
-        let prodiIdx = cols.findIndex((h) =>
-          h.includes('JURUSAN') || h.includes('PRODI') || h.includes('PROGRAM STUDI')
-        );
-        let scoreIdx = cols.findIndex((h) =>
-          h.includes('SKOR') ||
-          h.includes('PASSING') ||
-          h === 'PG' ||
-          h.includes('NILAI') ||
-          h.includes('RERATA') ||
-          h.includes('RATA') ||
-          h.includes('UTBK') ||
-          h.includes('MIN') ||
-          h.includes('POIN')
-        );
-        let jenjangIdx = cols.findIndex((h) => h.includes('JENJANG') || h.includes('PROGRAM') || h.includes('STRATA'));
-
-        if (Array.isArray(sampleRowValues) && sampleRowValues.length > 0) {
-          if (!hasAnyLabel && ptnIdx === -1) {
-            ptnIdx = sampleRowValues.findIndex((v) => {
-              const s = String(v || '').trim().toUpperCase();
-              return (
-                s.includes('UNIVERSITAS') ||
-                s.includes('INSTITUT') ||
-                s.includes('POLITEKNIK') ||
-                s.startsWith('UNJA') ||
-                /\([A-Z]{2,8}\)/.test(s)
-              );
-            });
-          }
-
-          const existingScoreVal = scoreIdx >= 0 ? parseDecimalScore(sampleRowValues[scoreIdx]) : NaN;
-          if (scoreIdx === -1 || !Number.isFinite(existingScoreVal) || existingScoreVal <= 0) {
-            const candidateScoreIdx = sampleRowValues.findIndex((v, idx) => {
-              if (idx === ptnIdx || idx === prodiIdx || idx === jenjangIdx) return false;
-              const n = parseDecimalScore(v);
-              return Number.isFinite(n) && n >= 100 && n <= 1200;
-            });
-            if (candidateScoreIdx !== -1) {
-              scoreIdx = candidateScoreIdx;
-            }
-          }
-
-          if (jenjangIdx === -1) {
-            jenjangIdx = sampleRowValues.findIndex((v) => {
-              const s = String(v || '').trim().toUpperCase();
-              return s === 'S1' || s === 'D4' || s === 'D3' || s.includes('SARJANA');
-            });
-          }
-        }
-
-        if (ptnIdx === -1) ptnIdx = 0;
-        if (prodiIdx === -1) prodiIdx = ptnIdx === 0 ? 1 : 0;
-        if (scoreIdx === -1) scoreIdx = 2;
-        if (jenjangIdx === -1) jenjangIdx = 3;
-
-        return { ptnIdx, prodiIdx, scoreIdx, jenjangIdx };
       }
 
       // -------------------------------------------------------------------
-      // GOOGLE SHEETS GVIZ JSON & CSV FETCH + PARSER
+      // CSV PARSER (RFC-4180 COMPLIANT UNTUK MENANGANI SKOR BERKOMA "703,82")
       // -------------------------------------------------------------------
-      function buildGvizUrls(sheetName) {
-        const encodedSheet = encodeURIComponent(sheetName);
-        const cacheBuster = Date.now();
-        return {
-          jsonUrl: `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodedSheet}&_=${cacheBuster}`,
-          csvUrl: `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodedSheet}&_=${cacheBuster}`
-        };
-      }
-
-      function extractGvizJson(rawText) {
-        const startIdx = rawText.indexOf('{');
-        const endIdx = rawText.lastIndexOf('}');
-        if (startIdx === -1 || endIdx === -1 || endIdx <= startIdx) {
-          throw new Error('Format respons gviz JSON tidak valid');
-        }
-        return JSON.parse(rawText.slice(startIdx, endIdx + 1));
-      }
-
-      function mapRowsFromGvizJson(gvizObj, sourcePrefix) {
-        const table = gvizObj && gvizObj.table;
-        if (!table || !Array.isArray(table.rows) || table.rows.length === 0) return [];
-
-        const cols = (table.cols || []).map((c) => String(c.label || '').trim());
-
-        const extractRowVals = (row) =>
-          (row.c || []).map((cell) => {
-            if (!cell) return '';
-            if (cell.v !== null && cell.v !== undefined && String(cell.v).trim() !== '') {
-              return cell.v;
-            }
-            if (cell.f !== null && cell.f !== undefined && String(cell.f).trim() !== '') {
-              return cell.f;
-            }
-            return '';
-          });
-
-        let sampleScoredRow = extractRowVals(table.rows[0]);
-        for (let i = 0; i < Math.min(table.rows.length, 30); i++) {
-          const vals = extractRowVals(table.rows[i]);
-          const hasNum = vals.some((v) => {
-            const n = parseDecimalScore(v);
-            return Number.isFinite(n) && n >= 100 && n <= 1200;
-          });
-          if (hasNum) {
-            sampleScoredRow = vals;
-            break;
-          }
-        }
-
-        const { ptnIdx, prodiIdx, scoreIdx, jenjangIdx } = detectColumnIndices(cols, sampleScoredRow);
-        const results = [];
-
-        table.rows.forEach((row, idx) => {
-          const vals = extractRowVals(row);
-          const rawPtn = normalizePtnName(vals[ptnIdx]);
-          const rawProdi = normalizeProdiName(vals[prodiIdx]);
-          let rawScore = vals[scoreIdx];
-          let rawJenjang = String(vals[jenjangIdx] || '').trim();
-
-          if (!rawPtn || !rawProdi) return;
-          if (isHeaderRowText(rawPtn, rawProdi)) return;
-
-          let parsedScore = parseDecimalScore(rawScore);
-
-          if (!Number.isFinite(parsedScore) || parsedScore <= 0) {
-            for (let c = 0; c < vals.length; c++) {
-              if (c === ptnIdx || c === prodiIdx) continue;
-              const candidate = parseDecimalScore(vals[c]);
-              if (Number.isFinite(candidate) && candidate >= 100 && candidate <= 1200) {
-                parsedScore = candidate;
-                break;
-              }
-            }
-          }
-
-          const validScore = Number.isFinite(parsedScore) && parsedScore > 0 ? parsedScore : 0;
-
-          results.push({
-            id: `${sourcePrefix}-${idx}-${rawPtn}-${rawProdi}`.replace(/[^a-zA-Z0-9_-]+/g, '_').toLowerCase(),
-            ptn: rawPtn,
-            prodi: rawProdi,
-            jenjang: normalizeJenjang(rawJenjang),
-            pgValue: validScore,
-            pgFormatted: validScore > 0 ? formatScore(validScore) : '-',
-            source: sourcePrefix
-          });
-        });
-
-        return results;
-      }
-
       function parseCsvText(csvText) {
         const rows = [];
         let currentRow = [];
@@ -990,49 +826,48 @@
 
       function mapRowsFromCsv(csvText, sourcePrefix) {
         const rows = parseCsvText(csvText);
-        if (rows.length <= 1) return [];
+        if (!Array.isArray(rows) || rows.length === 0) return [];
 
-        let sampleRow = rows[1];
-        for (let r = 1; r < Math.min(rows.length, 30); r++) {
-          const hasNum = rows[r].some((v) => {
-            const n = parseDecimalScore(v);
-            return Number.isFinite(n) && n >= 100 && n <= 1200;
-          });
-          if (hasNum) {
-            sampleRow = rows[r];
-            break;
-          }
-        }
+        // Struktur kedua sheet ("PG 2026" & "Rumpun Kesehatan"):
+        // Kolom A (0): UNIVERSITAS / PTN
+        // Kolom B (1): JURUSAN / PROGRAM STUDI
+        // Kolom C (2): SKOR SNBT
+        // Kolom D (3): JENJANG
+        let ptnIdx = 0;
+        let prodiIdx = 1;
+        let scoreIdx = 2;
+        let jenjangIdx = 3;
 
-        const { ptnIdx, prodiIdx, scoreIdx, jenjangIdx } = detectColumnIndices(rows[0], sampleRow);
+        // Periksa header di baris 0 bila tersedia
+        const headerRow = (rows[0] || []).map((h) => String(h || '').trim().toUpperCase());
+        const foundPtn = headerRow.findIndex((h) => h.includes('UNIVERSITAS') || h === 'PTN');
+        const foundProdi = headerRow.findIndex((h) => h.includes('JURUSAN') || h.includes('PRODI'));
+        const foundScore = headerRow.findIndex((h) => h.includes('SKOR') || h === 'PG' || h.includes('NILAI'));
+        const foundJenjang = headerRow.findIndex((h) => h.includes('JENJANG'));
+
+        if (foundPtn !== -1) ptnIdx = foundPtn;
+        if (foundProdi !== -1) prodiIdx = foundProdi;
+        if (foundScore !== -1) scoreIdx = foundScore;
+        if (foundJenjang !== -1) jenjangIdx = foundJenjang;
 
         const results = [];
-        for (let r = 1; r < rows.length; r++) {
+        for (let r = 0; r < rows.length; r++) {
           const cols = rows[r];
+          if (!cols || cols.length < 2) continue;
+
           const rawPtn = normalizePtnName(cols[ptnIdx]);
           const rawProdi = normalizeProdiName(cols[prodiIdx]);
           const rawScore = cols[scoreIdx];
-          const rawJenjang = String(cols[jenjangIdx] || '').trim();
+          const rawJenjang = cols[jenjangIdx];
 
           if (!rawPtn || !rawProdi) continue;
           if (isHeaderRowText(rawPtn, rawProdi)) continue;
 
-          let parsedScore = parseDecimalScore(rawScore);
-          if (!Number.isFinite(parsedScore) || parsedScore <= 0) {
-            for (let c = 0; c < cols.length; c++) {
-              if (c === ptnIdx || c === prodiIdx) continue;
-              const candidate = parseDecimalScore(cols[c]);
-              if (Number.isFinite(candidate) && candidate >= 100 && candidate <= 1200) {
-                parsedScore = candidate;
-                break;
-              }
-            }
-          }
-
+          const parsedScore = parseDecimalScore(rawScore);
           const validScore = Number.isFinite(parsedScore) && parsedScore > 0 ? parsedScore : 0;
 
           results.push({
-            id: `${sourcePrefix}-csv-${r}-${rawPtn}-${rawProdi}`.replace(/[^a-zA-Z0-9_-]+/g, '_').toLowerCase(),
+            id: `${sourcePrefix}-${r}-${rawPtn}-${rawProdi}`.replace(/[^a-zA-Z0-9_-]+/g, '_').toLowerCase(),
             ptn: rawPtn,
             prodi: rawProdi,
             jenjang: normalizeJenjang(rawJenjang),
@@ -1041,25 +876,20 @@
             source: sourcePrefix
           });
         }
+
         return results;
       }
 
-      async function fetchSheetData(sheetName, sourcePrefix) {
-        const { jsonUrl, csvUrl } = buildGvizUrls(sheetName);
-
-        try {
-          const res = await fetch(jsonUrl, { cache: 'no-store' });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const text = await res.text();
-          const gvizObj = extractGvizJson(text);
-          const mapped = mapRowsFromGvizJson(gvizObj, sourcePrefix);
-          if (mapped.length > 0) return mapped;
-        } catch (errJson) {
-          console.warn(`Gagal memuat JSON gviz untuk sheet "${sheetName}", mencoba fallback CSV...`, errJson);
-        }
+      async function fetchSheetDataCsvFirst(sheetName, sourcePrefix) {
+        const encodedSheet = encodeURIComponent(sheetName);
+        const cacheBuster = Date.now();
+        const csvUrl = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodedSheet}&_=${cacheBuster}`;
 
         const resCsv = await fetch(csvUrl, { cache: 'no-store' });
-        if (!resCsv.ok) throw new Error(`CSV HTTP ${resCsv.status}`);
+        if (!resCsv.ok) {
+          throw new Error(`CSV HTTP ${resCsv.status} untuk sheet "${sheetName}"`);
+        }
+
         const csvText = await resCsv.text();
         const mappedCsv = mapRowsFromCsv(csvText, sourcePrefix);
         if (mappedCsv.length === 0) {
@@ -1094,13 +924,13 @@
         dom.loadMoreContainer.classList.add('hidden');
 
         dom.syncDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-500 animate-ping shrink-0';
-        dom.syncStatusText.textContent = 'Menyinkronkan data terpisah dari sheet "PG 2026" dan "Rumpun Kesehatan"...';
+        dom.syncStatusText.textContent = 'Menyinkronkan seluruh baris dari sheet "PG 2026" dan "Rumpun Kesehatan"...';
         dom.refreshIcon.classList.add('animate-spin');
 
         try {
           const [pg2026Rows, kesehatanRows] = await Promise.all([
-            fetchSheetData(SHEET_PG_2026, 'pg2026'),
-            fetchSheetData(SHEET_KEDOKTERAN, 'kesehatan')
+            fetchSheetDataCsvFirst(SHEET_PG_2026, 'pg2026'),
+            fetchSheetDataCsvFirst(SHEET_KESEHATAN, 'kesehatan')
           ]);
 
           state.dataPg2026 = pg2026Rows;
@@ -1119,7 +949,7 @@
         } catch (err) {
           console.error('Gagal menyinkronkan Google Sheets secara live, menggunakan data fallback:', err);
           state.dataPg2026 = normalizeFallbackList(OFFLINE_FALLBACK_PG2026, 'pg2026');
-          state.dataKedokteran = normalizeFallbackList(OFFLINE_FALLBACK_KEDOKTERAN, 'kesehatan');
+          state.dataKedokteran = normalizeFallbackList(OFFLINE_FALLBACK_KESEHATAN, 'kesehatan');
           state.isLiveData = false;
 
           dom.syncDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0';
@@ -1358,6 +1188,9 @@
         return filtered.sort((a, b) => {
           switch (state.sortBy) {
             case 'score_asc':
+              // Prodi yang punya skor tampil terurut dari terkecil, yang belum ada skor (-) di bagian paling bawah
+              if (a.pgValue === 0 && b.pgValue > 0) return 1;
+              if (b.pgValue === 0 && a.pgValue > 0) return -1;
               return a.pgValue - b.pgValue || a.ptn.localeCompare(b.ptn, 'id');
             case 'ptn_asc':
               return a.ptn.localeCompare(b.ptn, 'id') || b.pgValue - a.pgValue;
@@ -1525,6 +1358,10 @@
             ? 'bg-emerald-600 text-white border-emerald-600 hover:bg-emerald-700'
             : 'bg-white text-slate-700 border-slate-300 hover:border-ymNavy-800 hover:text-ymNavy-900';
 
+          const scoreBadgeClass = item.pgValue > 0
+            ? 'font-mono text-sm sm:text-base font-extrabold text-ymNavy-900 bg-teal-50 px-2.5 py-1 rounded-lg border border-teal-200/80'
+            : 'font-mono text-xs sm:text-sm font-semibold text-slate-400 bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200';
+
           tr.innerHTML = `
             <td class="py-3.5 pl-4 pr-3 sm:pl-6 text-xs font-semibold text-slate-500">${index + 1}</td>
             <td class="py-3.5 px-3 font-semibold text-ymNavy-900 text-xs sm:text-sm">${escapeHtml(item.ptn)}</td>
@@ -1535,7 +1372,7 @@
               </span>
             </td>
             <td class="py-3.5 px-3 text-right">
-              <span class="font-mono text-sm sm:text-base font-extrabold text-ymNavy-900 bg-teal-50 px-2.5 py-1 rounded-lg border border-teal-200/80">
+              <span class="${scoreBadgeClass}">
                 ${item.pgFormatted}
               </span>
             </td>
