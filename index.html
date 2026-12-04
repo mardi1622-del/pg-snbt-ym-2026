@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bimbel YM — Cek Passing Grade SNBT 2026/2027 (Live)</title>
+  <title>Bimbel YM — Cek Passing Grade SNBT 2027 (Live)</title>
 
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -113,7 +113,7 @@
         </div>
         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tracking-wide uppercase bg-ymNavy-900/5 text-ymNavy-900 border border-ymNavy-900/10 mb-2">
           <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          Bimbel YM • Portal SNBT 2026/2027
+          Bimbel YM • Portal SNBT 2027
         </span>
         <h1 class="text-xl sm:text-2xl font-extrabold text-ymNavy-900 tracking-tight">
           Cek Passing Grade SNBT
@@ -188,7 +188,7 @@
           <div>
             <div class="flex flex-wrap items-center gap-2">
               <span class="font-extrabold text-sm sm:text-base tracking-tight text-white">
-                Bimbel YM — Cek Passing Grade SNBT 2026/2027
+                Bimbel YM — Cek Passing Grade SNBT 2027
               </span>
               <span id="liveHeaderBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -261,8 +261,8 @@
         </div>
       </section>
 
-      <!-- Dual Mode Tab Switcher -->
-      <section aria-label="Pilih Kategori Data" class="bg-white rounded-2xl shadow-card border border-slate-200/80 p-4 sm:p-5">
+      <!-- Dual Mode Tab Switcher + Info Banner Rumpun Kesehatan -->
+      <section aria-label="Pilih Kategori Data" class="bg-white rounded-2xl shadow-card border border-slate-200/80 p-4 sm:p-5 space-y-4">
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div>
             <h2 class="text-base sm:text-lg font-extrabold text-ymNavy-900">
@@ -303,6 +303,38 @@
             </button>
           </div>
         </div>
+
+        <!-- Penjelasan Khusus Tab Rumpun Kesehatan -->
+        <div id="rumpunKesehatanInfoBanner" class="hidden rounded-2xl bg-emerald-50/90 border border-emerald-200 p-4 flex items-start gap-3 animate-fade-up">
+          <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
+            <i data-lucide="info" class="w-5 h-5"></i>
+          </div>
+          <div class="space-y-1.5 text-xs sm:text-sm text-emerald-950">
+            <p class="font-bold text-emerald-900">
+              Cakupan Jurusan pada Tab Rumpun Kesehatan
+            </p>
+            <p class="text-emerald-800 leading-relaxed">
+              Daftar pada tampilan <strong>Rumpun Kesehatan</strong> ini khusus memuat program studi pada bidang:
+            </p>
+            <div class="flex flex-wrap gap-2 pt-0.5">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-emerald-200 text-xs font-bold text-emerald-900">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                Kedokteran / Sejenisnya
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-emerald-200 text-xs font-bold text-emerald-900">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                Kedokteran Gigi / Sejenisnya
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-emerald-200 text-xs font-bold text-emerald-900">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                Psikologi
+              </span>
+            </div>
+            <p class="text-[11px] sm:text-xs text-emerald-700 pt-0.5">
+              Untuk program studi kesehatan lainnya (seperti Keperawatan, Farmasi, Gizi, atau Kesehatan Masyarakat), silakan cek pada tab <strong>PG 2027</strong>.
+            </p>
+          </div>
+        </div>
       </section>
 
       <!-- Filter, Search & Try Out Score Simulator -->
@@ -318,7 +350,7 @@
               <input
                 id="searchInput"
                 type="text"
-                placeholder="Misal: Kedokteran, UNJA, UI, UGM, Informatika..."
+                placeholder="Misal: Kedokteran, Kedokteran Gigi, Psikologi, UI, UGM..."
                 class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white pl-10 pr-9 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-ymNavy-800 focus:border-ymNavy-800 transition"
               />
               <button
@@ -540,7 +572,7 @@
     <footer class="bg-white border-t border-slate-200/80 py-5 mt-8">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
         <p class="font-medium text-slate-600">
-          © <span id="currentYear">2027</span> <strong>Bimbel YM</strong> — Cek Passing Grade SNBT 2026/2027 (Terhubung Live ke Google Sheets)
+          © <span id="currentYear">2026</span> <strong>Bimbel YM</strong> — Cek Passing Grade SNBT 2027 (Terhubung Live ke Google Sheets)
         </p>
         <p>
           Gunakan fitur Wishlist Target untuk menyalin hasil analisis ke WhatsApp Mentor Bimbel YM.
@@ -773,6 +805,17 @@
         );
       }
 
+      // Pastikan item pada tab Rumpun Kesehatan hanya Kedokteran/sejenisnya, Kedokteran Gigi/sejenisnya, dan Psikologi
+      function isAllowedRumpunKesehatanProdi(prodiName) {
+        const upper = String(prodiName || '').toUpperCase();
+        if (upper.includes('HEWAN')) return false;
+        return (
+          upper.includes('KEDOKTERAN') ||
+          upper.includes('DOKTER') ||
+          upper.includes('PSIKOLOGI')
+        );
+      }
+
       // -------------------------------------------------------------------
       // CSV PARSER (RFC-4180 COMPLIANT UNTUK MENANGANI SKOR BERKOMA "703,82")
       // -------------------------------------------------------------------
@@ -828,17 +871,11 @@
         const rows = parseCsvText(csvText);
         if (!Array.isArray(rows) || rows.length === 0) return [];
 
-        // Struktur kedua sheet ("PG 2027" & "Rumpun Kesehatan"):
-        // Kolom A (0): UNIVERSITAS / PTN
-        // Kolom B (1): JURUSAN / PROGRAM STUDI
-        // Kolom C (2): SKOR SNBT
-        // Kolom D (3): JENJANG
         let ptnIdx = 0;
         let prodiIdx = 1;
         let scoreIdx = 2;
         let jenjangIdx = 3;
 
-        // Periksa header di baris 0 bila tersedia
         const headerRow = (rows[0] || []).map((h) => String(h || '').trim().toUpperCase());
         const foundPtn = headerRow.findIndex((h) => h.includes('UNIVERSITAS') || h === 'PTN');
         const foundProdi = headerRow.findIndex((h) => h.includes('JURUSAN') || h.includes('PRODI'));
@@ -862,6 +899,7 @@
 
           if (!rawPtn || !rawProdi) continue;
           if (isHeaderRowText(rawPtn, rawProdi)) continue;
+          if (sourcePrefix === 'kesehatan' && !isAllowedRumpunKesehatanProdi(rawProdi)) continue;
 
           const parsedScore = parseDecimalScore(rawScore);
           const validScore = Number.isFinite(parsedScore) && parsedScore > 0 ? parsedScore : 0;
@@ -1022,6 +1060,7 @@
         badgeTabPg2027: document.getElementById('badgeTabPg2027'),
         badgeTabKedokteran: document.getElementById('badgeTabKedokteran'),
         modeDescription: document.getElementById('modeDescription'),
+        rumpunKesehatanInfoBanner: document.getElementById('rumpunKesehatanInfoBanner'),
 
         searchInput: document.getElementById('searchInput'),
         clearSearchBtn: document.getElementById('clearSearchBtn'),
@@ -1188,7 +1227,6 @@
         return filtered.sort((a, b) => {
           switch (state.sortBy) {
             case 'score_asc':
-              // Prodi yang punya skor tampil terurut dari terkecil, yang belum ada skor (-) di bagian paling bawah
               if (a.pgValue === 0 && b.pgValue > 0) return 1;
               if (b.pgValue === 0 && a.pgValue > 0) return -1;
               return a.pgValue - b.pgValue || a.ptn.localeCompare(b.ptn, 'id');
@@ -1263,6 +1301,7 @@
           dom.tabKedokteran.className = 'flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer text-slate-700 hover:text-emerald-800 hover:bg-white/80';
 
           dom.modeDescription.innerHTML = 'Menampilkan data terpisah dari sheet <span class="font-semibold text-ymNavy-900">PG 2027</span>.';
+          dom.rumpunKesehatanInfoBanner.classList.add('hidden');
           dom.statModeLabel.textContent = 'Sheet PG 2027';
           dom.tableTitle.textContent = 'Daftar Passing Grade — Sheet PG 2027';
         } else {
@@ -1272,9 +1311,10 @@
           dom.tabPg2027.setAttribute('aria-selected', 'false');
           dom.tabPg2027.className = 'flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer text-slate-700 hover:text-ymNavy-900 hover:bg-white/80';
 
-          dom.modeDescription.innerHTML = 'Menampilkan data terpisah dari sheet <span class="font-semibold text-emerald-700">Rumpun Kesehatan</span>.';
+          dom.modeDescription.innerHTML = 'Menampilkan khusus jurusan <span class="font-semibold text-emerald-700">Kedokteran/sejenisnya, Kedokteran Gigi/sejenisnya, dan Psikologi</span>.';
+          dom.rumpunKesehatanInfoBanner.classList.remove('hidden');
           dom.statModeLabel.textContent = 'Sheet Rumpun Kesehatan';
-          dom.tableTitle.textContent = 'Daftar Passing Grade — Sheet Rumpun Kesehatan';
+          dom.tableTitle.textContent = 'Daftar Passing Grade — Rumpun Kesehatan (Kedokteran, Kedokteran Gigi & Psikologi)';
         }
       }
 
