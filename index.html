@@ -119,7 +119,7 @@
           Cek Passing Grade SNBT
         </h1>
         <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
-          Masukkan kode PIN akses Bimbel YM untuk menyinkronkan data live <span class="font-semibold text-ymNavy-900">PG 2026</span> &amp; <span class="font-semibold text-emerald-700">Rumpun Kesehatan</span>.
+          Masukkan kode PIN akses Bimbel YM untuk menyinkronkan data live <span class="font-semibold text-ymNavy-900">PG 2027</span> &amp; <span class="font-semibold text-emerald-700">Rumpun Kesehatan</span>.
         </p>
       </div>
 
@@ -196,7 +196,7 @@
               </span>
             </div>
             <p class="text-xs text-slate-300">
-              Database Real-Time PTN Indonesia • Sheet PG 2026 &amp; Rumpun Kesehatan
+              Database Real-Time PTN Indonesia • Sheet PG 2027 &amp; Rumpun Kesehatan
             </p>
           </div>
         </div>
@@ -252,7 +252,7 @@
         <div class="flex flex-wrap items-center gap-2 text-slate-600">
           <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 font-semibold text-ymNavy-900">
             <i data-lucide="database" class="w-3.5 h-3.5 text-ymNavy-700"></i>
-            <span>PG 2026: <strong id="syncCountPg2026">0</strong> prodi</span>
+            <span>PG 2027: <strong id="syncCountPg2027">0</strong> prodi</span>
           </span>
           <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 font-semibold text-emerald-800 border border-emerald-200/70">
             <i data-lucide="heart-pulse" class="w-3.5 h-3.5 text-emerald-600"></i>
@@ -269,21 +269,21 @@
               Pilih Sumber Data Passing Grade
             </h2>
             <p id="modeDescription" class="text-xs sm:text-sm text-slate-600 mt-0.5">
-              Menampilkan data terpisah dari sheet <span class="font-semibold text-ymNavy-900">PG 2026</span>.
+              Menampilkan data terpisah dari sheet <span class="font-semibold text-ymNavy-900">PG 2027</span>.
             </p>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-slate-100 p-1.5 rounded-2xl border border-slate-200/80 lg:min-w-[490px]">
             <button
               type="button"
-              id="tabPg2026"
+              id="tabPg2027"
               role="tab"
               aria-selected="true"
               class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer bg-ymNavy-900 text-white shadow-sm"
             >
               <i data-lucide="graduation-cap" class="w-4 h-4 text-teal-300 shrink-0"></i>
-              <span>PG 2026</span>
-              <span id="badgeTabPg2026" class="px-2 py-0.5 rounded-full text-xs font-extrabold bg-white/15 text-white">
+              <span>PG 2027</span>
+              <span id="badgeTabPg2027" class="px-2 py-0.5 rounded-full text-xs font-extrabold bg-white/15 text-white">
                 0
               </span>
             </button>
@@ -422,7 +422,7 @@
         <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-card">
           <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Prodi Ditemukan</p>
           <p id="statCount" class="text-2xl sm:text-3xl font-extrabold text-ymNavy-900 mt-1.5">0</p>
-          <p id="statModeLabel" class="text-xs text-slate-500 mt-1">Sheet PG 2026</p>
+          <p id="statModeLabel" class="text-xs text-slate-500 mt-1">Sheet PG 2027</p>
         </div>
 
         <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-card">
@@ -450,7 +450,7 @@
         <div class="px-4 sm:px-6 py-4 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70">
           <div class="flex flex-wrap items-center gap-2.5">
             <h3 id="tableTitle" class="text-sm sm:text-base font-extrabold text-ymNavy-900">
-              Daftar Passing Grade — Sheet PG 2026
+              Daftar Passing Grade — Sheet PG 2027
             </h3>
             <span id="resultCountPill" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-ymNavy-900 text-white">
               0 prodi
@@ -540,7 +540,7 @@
     <footer class="bg-white border-t border-slate-200/80 py-5 mt-8">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
         <p class="font-medium text-slate-600">
-          © <span id="currentYear">2026</span> <strong>Bimbel YM</strong> — Cek Passing Grade SNBT 2026/2027 (Terhubung Live ke Google Sheets)
+          © <span id="currentYear">2027</span> <strong>Bimbel YM</strong> — Cek Passing Grade SNBT 2026/2027 (Terhubung Live ke Google Sheets)
         </p>
         <p>
           Gunakan fitur Wishlist Target untuk menyalin hasil analisis ke WhatsApp Mentor Bimbel YM.
@@ -628,7 +628,7 @@
       // KONFIGURASI SPREADSHEET ID & KEAMANAN PIN
       // -------------------------------------------------------------------
       const SPREADSHEET_ID = '1PAifAs-cZiQw3XPCXLPF9bf8QAgBwO_UuRxMKIVAU08';
-      const SHEET_PG_2026 = 'PG 2026';
+      const SHEET_PG_2027 = 'PG 2027';
       const SHEET_KESEHATAN = 'Rumpun Kesehatan';
 
       const REQUIRED_PIN = '2027PTN';
@@ -639,7 +639,7 @@
       // -------------------------------------------------------------------
       // DATA FALLBACK OFFLINE (SAMPEL ASLI DARI SPREADSHEET JIKA OFFLINE)
       // -------------------------------------------------------------------
-      const OFFLINE_FALLBACK_PG2026 = [
+      const OFFLINE_FALLBACK_PG2027 = [
         { ptn: 'UI', prodi: 'PENDIDIKAN DOKTER', jenjang: 'S1', pg: '695,68' },
         { ptn: 'UGM', prodi: 'KEDOKTERAN', jenjang: 'S1', pg: '691' },
         { ptn: 'UNAIR', prodi: 'KEDOKTERAN', jenjang: 'S1', pg: '689,81' },
@@ -664,8 +664,8 @@
       // STATE APLIKASI (DATA TERPISAH PER SHEET)
       // -------------------------------------------------------------------
       const state = {
-        mode: 'PG_2026', // 'PG_2026' | 'KEDOKTERAN'
-        dataPg2026: [],
+        mode: 'PG_2027', // 'PG_2027' | 'KEDOKTERAN'
+        dataPg2027: [],
         dataKedokteran: [],
         isLiveData: false,
         isLoading: false,
@@ -828,7 +828,7 @@
         const rows = parseCsvText(csvText);
         if (!Array.isArray(rows) || rows.length === 0) return [];
 
-        // Struktur kedua sheet ("PG 2026" & "Rumpun Kesehatan"):
+        // Struktur kedua sheet ("PG 2027" & "Rumpun Kesehatan"):
         // Kolom A (0): UNIVERSITAS / PTN
         // Kolom B (1): JURUSAN / PROGRAM STUDI
         // Kolom C (2): SKOR SNBT
@@ -924,16 +924,16 @@
         dom.loadMoreContainer.classList.add('hidden');
 
         dom.syncDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-500 animate-ping shrink-0';
-        dom.syncStatusText.textContent = 'Menyinkronkan seluruh baris dari sheet "PG 2026" dan "Rumpun Kesehatan"...';
+        dom.syncStatusText.textContent = 'Menyinkronkan seluruh baris dari sheet "PG 2027" dan "Rumpun Kesehatan"...';
         dom.refreshIcon.classList.add('animate-spin');
 
         try {
-          const [pg2026Rows, kesehatanRows] = await Promise.all([
-            fetchSheetDataCsvFirst(SHEET_PG_2026, 'pg2026'),
+          const [pg2027Rows, kesehatanRows] = await Promise.all([
+            fetchSheetDataCsvFirst(SHEET_PG_2027, 'pg2027'),
             fetchSheetDataCsvFirst(SHEET_KESEHATAN, 'kesehatan')
           ]);
 
-          state.dataPg2026 = pg2026Rows;
+          state.dataPg2027 = pg2027Rows;
           state.dataKedokteran = kesehatanRows;
           state.isLiveData = true;
           state.lastSyncTime = new Date();
@@ -944,11 +944,11 @@
           dom.liveHeaderBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span><span>Live Sync Aktif</span>`;
 
           if (isManualRefresh) {
-            showToast(`Sinkron selesai: PG 2026 (${pg2026Rows.length.toLocaleString('id-ID')} prodi) & Rumpun Kesehatan (${kesehatanRows.length.toLocaleString('id-ID')} prodi).`);
+            showToast(`Sinkron selesai: PG 2027 (${pg2027Rows.length.toLocaleString('id-ID')} prodi) & Rumpun Kesehatan (${kesehatanRows.length.toLocaleString('id-ID')} prodi).`);
           }
         } catch (err) {
           console.error('Gagal menyinkronkan Google Sheets secara live, menggunakan data fallback:', err);
-          state.dataPg2026 = normalizeFallbackList(OFFLINE_FALLBACK_PG2026, 'pg2026');
+          state.dataPg2027 = normalizeFallbackList(OFFLINE_FALLBACK_PG2027, 'pg2027');
           state.dataKedokteran = normalizeFallbackList(OFFLINE_FALLBACK_KESEHATAN, 'kesehatan');
           state.isLiveData = false;
 
@@ -1014,12 +1014,12 @@
 
         syncDot: document.getElementById('syncDot'),
         syncStatusText: document.getElementById('syncStatusText'),
-        syncCountPg2026: document.getElementById('syncCountPg2026'),
+        syncCountPg2027: document.getElementById('syncCountPg2027'),
         syncCountKedokteran: document.getElementById('syncCountKedokteran'),
 
-        tabPg2026: document.getElementById('tabPg2026'),
+        tabPg2027: document.getElementById('tabPg2027'),
         tabKedokteran: document.getElementById('tabKedokteran'),
-        badgeTabPg2026: document.getElementById('badgeTabPg2026'),
+        badgeTabPg2027: document.getElementById('badgeTabPg2027'),
         badgeTabKedokteran: document.getElementById('badgeTabKedokteran'),
         modeDescription: document.getElementById('modeDescription'),
 
@@ -1096,7 +1096,7 @@
           dom.mainApp.classList.remove('hidden');
           dom.mainApp.classList.add('flex');
 
-          if (state.dataPg2026.length === 0 && !state.isLoading) {
+          if (state.dataPg2027.length === 0 && !state.isLoading) {
             syncLiveSheetsData(false);
           } else {
             renderAll();
@@ -1139,7 +1139,7 @@
       // DATASET AKTIF BERDASARKAN TAB (TERPISAH)
       // -------------------------------------------------------------------
       function getActiveDataset() {
-        return state.mode === 'KEDOKTERAN' ? state.dataKedokteran : state.dataPg2026;
+        return state.mode === 'KEDOKTERAN' ? state.dataKedokteran : state.dataPg2027;
       }
 
       function populatePtnDropdown() {
@@ -1247,30 +1247,30 @@
       // RENDER UI TABS, STATS, TABLE & PAGINATION
       // -------------------------------------------------------------------
       function updateTabUI() {
-        const countPg = state.dataPg2026.length;
+        const countPg = state.dataPg2027.length;
         const countKed = state.dataKedokteran.length;
 
-        dom.syncCountPg2026.textContent = countPg.toLocaleString('id-ID');
+        dom.syncCountPg2027.textContent = countPg.toLocaleString('id-ID');
         dom.syncCountKedokteran.textContent = countKed.toLocaleString('id-ID');
-        dom.badgeTabPg2026.textContent = countPg.toLocaleString('id-ID');
+        dom.badgeTabPg2027.textContent = countPg.toLocaleString('id-ID');
         dom.badgeTabKedokteran.textContent = countKed.toLocaleString('id-ID');
 
-        if (state.mode === 'PG_2026') {
-          dom.tabPg2026.setAttribute('aria-selected', 'true');
-          dom.tabPg2026.className = 'flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer bg-ymNavy-900 text-white shadow-sm';
+        if (state.mode === 'PG_2027') {
+          dom.tabPg2027.setAttribute('aria-selected', 'true');
+          dom.tabPg2027.className = 'flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer bg-ymNavy-900 text-white shadow-sm';
 
           dom.tabKedokteran.setAttribute('aria-selected', 'false');
           dom.tabKedokteran.className = 'flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer text-slate-700 hover:text-emerald-800 hover:bg-white/80';
 
-          dom.modeDescription.innerHTML = 'Menampilkan data terpisah dari sheet <span class="font-semibold text-ymNavy-900">PG 2026</span>.';
-          dom.statModeLabel.textContent = 'Sheet PG 2026';
-          dom.tableTitle.textContent = 'Daftar Passing Grade — Sheet PG 2026';
+          dom.modeDescription.innerHTML = 'Menampilkan data terpisah dari sheet <span class="font-semibold text-ymNavy-900">PG 2027</span>.';
+          dom.statModeLabel.textContent = 'Sheet PG 2027';
+          dom.tableTitle.textContent = 'Daftar Passing Grade — Sheet PG 2027';
         } else {
           dom.tabKedokteran.setAttribute('aria-selected', 'true');
           dom.tabKedokteran.className = 'flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer bg-ymTeal-700 text-white shadow-sm';
 
-          dom.tabPg2026.setAttribute('aria-selected', 'false');
-          dom.tabPg2026.className = 'flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer text-slate-700 hover:text-ymNavy-900 hover:bg-white/80';
+          dom.tabPg2027.setAttribute('aria-selected', 'false');
+          dom.tabPg2027.className = 'flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer text-slate-700 hover:text-ymNavy-900 hover:bg-white/80';
 
           dom.modeDescription.innerHTML = 'Menampilkan data terpisah dari sheet <span class="font-semibold text-emerald-700">Rumpun Kesehatan</span>.';
           dom.statModeLabel.textContent = 'Sheet Rumpun Kesehatan';
@@ -1480,7 +1480,7 @@
           return;
         }
 
-        const allItems = [...state.dataPg2026, ...state.dataKedokteran];
+        const allItems = [...state.dataPg2027, ...state.dataKedokteran];
         const found = allItems.find((item) => item.id === id);
         if (!found) return;
 
@@ -1583,9 +1583,9 @@
           }
         });
 
-        dom.tabPg2026.addEventListener('click', () => {
-          if (state.mode !== 'PG_2026') {
-            state.mode = 'PG_2026';
+        dom.tabPg2027.addEventListener('click', () => {
+          if (state.mode !== 'PG_2027') {
+            state.mode = 'PG_2027';
             state.visibleLimit = PAGE_SIZE;
             populatePtnDropdown();
             renderAll();
