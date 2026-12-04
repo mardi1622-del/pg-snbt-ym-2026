@@ -252,7 +252,7 @@
         <div class="flex flex-wrap items-center gap-2 text-slate-600">
           <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 font-semibold text-ymNavy-900">
             <i data-lucide="database" class="w-3.5 h-3.5 text-ymNavy-700"></i>
-            <span>PG 2026/2027: <strong id="syncCountpg2026/2027/2027">0</strong> prodi</span>
+            <span>PG 2026/2027: <strong id="syncCountpg2026">0</strong> prodi</span>
           </span>
           <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 font-semibold text-emerald-800 border border-emerald-200/70">
             <i data-lucide="heart-pulse" class="w-3.5 h-3.5 text-emerald-600"></i>
@@ -276,14 +276,14 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-slate-100 p-1.5 rounded-2xl border border-slate-200/80 lg:min-w-[490px]">
             <button
               type="button"
-              id="tabpg2026/2027/2027"
+              id="tabpg2026"
               role="tab"
               aria-selected="true"
               class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer bg-ymNavy-900 text-white shadow-sm"
             >
               <i data-lucide="graduation-cap" class="w-4 h-4 text-teal-300 shrink-0"></i>
               <span>PG 2026/2027</span>
-              <span id="badgeTabpg2026/2027/2027" class="px-2 py-0.5 rounded-full text-xs font-extrabold bg-white/15 text-white">
+              <span id="badgeTabpg2026" class="px-2 py-0.5 rounded-full text-xs font-extrabold bg-white/15 text-white">
                 0
               </span>
             </button>
@@ -639,7 +639,7 @@
       // -------------------------------------------------------------------
       // DATA FALLBACK OFFLINE (SAMPEL ASLI DARI SPREADSHEET JIKA OFFLINE)
       // -------------------------------------------------------------------
-      const OFFLINE_FALLBACK_pg2026/2027/2027 = [
+      const OFFLINE_FALLBACK_pg2026 = [
         { ptn: 'UI', prodi: 'PENDIDIKAN DOKTER', jenjang: 'S1', pg: '695,68' },
         { ptn: 'UGM', prodi: 'KEDOKTERAN', jenjang: 'S1', pg: '691' },
         { ptn: 'UNAIR', prodi: 'KEDOKTERAN', jenjang: 'S1', pg: '689,81' },
@@ -665,7 +665,7 @@
       // -------------------------------------------------------------------
       const state = {
         mode: 'PG_2026/2027', // 'PG_2026/2027' | 'KEDOKTERAN'
-        datapg2026/2027/2027: [],
+        datapg2026: [],
         dataKedokteran: [],
         isLiveData: false,
         isLoading: false,
@@ -928,12 +928,12 @@
         dom.refreshIcon.classList.add('animate-spin');
 
         try {
-          const [pg2026/2027/2027Rows, kesehatanRows] = await Promise.all([
-            fetchSheetDataCsvFirst(SHEET_PG_2026/2027, 'pg2026/2027'),
+          const [pg2026Rows, kesehatanRows] = await Promise.all([
+            fetchSheetDataCsvFirst(SHEET_PG_2026/2027, 'pg2026'),
             fetchSheetDataCsvFirst(SHEET_KESEHATAN, 'kesehatan')
           ]);
 
-          state.dataPg2026/2027 = pg2026/2027Rows;
+          state.datapg2026 = pg2026Rows;
           state.dataKedokteran = kesehatanRows;
           state.isLiveData = true;
           state.lastSyncTime = new Date();
@@ -944,11 +944,11 @@
           dom.liveHeaderBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span><span>Live Sync Aktif</span>`;
 
           if (isManualRefresh) {
-            showToast(`Sinkron selesai: PG 2026/2027 (${pg2026/2027Rows.length.toLocaleString('id-ID')} prodi) & Rumpun Kesehatan (${kesehatanRows.length.toLocaleString('id-ID')} prodi).`);
+            showToast(`Sinkron selesai: PG 2026/2027 (${pg2026Rows.length.toLocaleString('id-ID')} prodi) & Rumpun Kesehatan (${kesehatanRows.length.toLocaleString('id-ID')} prodi).`);
           }
         } catch (err) {
           console.error('Gagal menyinkronkan Google Sheets secara live, menggunakan data fallback:', err);
-          state.dataPg2026/2027 = normalizeFallbackList(OFFLINE_FALLBACK_PG2026/2027, 'pg2026/2027');
+          state.datapg2026 = normalizeFallbackList(OFFLINE_FALLBACK_pg2026, 'pg2026');
           state.dataKedokteran = normalizeFallbackList(OFFLINE_FALLBACK_KESEHATAN, 'kesehatan');
           state.isLiveData = false;
 
@@ -1014,12 +1014,12 @@
 
         syncDot: document.getElementById('syncDot'),
         syncStatusText: document.getElementById('syncStatusText'),
-        syncCountPg2026/2027: document.getElementById('syncCountPg2026/2027'),
+        syncCountpg2026: document.getElementById('syncCountpg2026'),
         syncCountKedokteran: document.getElementById('syncCountKedokteran'),
 
-        tabPg2026/2027: document.getElementById('tabPg2026/2027'),
+        tabpg2026: document.getElementById('tabpg2026'),
         tabKedokteran: document.getElementById('tabKedokteran'),
-        badgeTabpg2026/2027: document.getElementById('badgeTabpg2026/2027'),
+        badgeTabpg2026: document.getElementById('badgeTabpg2026'),
         badgeTabKedokteran: document.getElementById('badgeTabKedokteran'),
         modeDescription: document.getElementById('modeDescription'),
 
@@ -1096,7 +1096,7 @@
           dom.mainApp.classList.remove('hidden');
           dom.mainApp.classList.add('flex');
 
-          if (state.datapg2026/2027.length === 0 && !state.isLoading) {
+          if (state.datapg2026.length === 0 && !state.isLoading) {
             syncLiveSheetsData(false);
           } else {
             renderAll();
@@ -1139,7 +1139,7 @@
       // DATASET AKTIF BERDASARKAN TAB (TERPISAH)
       // -------------------------------------------------------------------
       function getActiveDataset() {
-        return state.mode === 'KEDOKTERAN' ? state.dataKedokteran : state.datapg2026/2027;
+        return state.mode === 'KEDOKTERAN' ? state.dataKedokteran : state.datapg2026;
       }
 
       function populatePtnDropdown() {
@@ -1247,17 +1247,17 @@
       // RENDER UI TABS, STATS, TABLE & PAGINATION
       // -------------------------------------------------------------------
       function updateTabUI() {
-        const countPg = state.datapg2026/2027.length;
+        const countPg = state.datapg2026.length;
         const countKed = state.dataKedokteran.length;
 
-        dom.syncCountpg2026/2027.textContent = countPg.toLocaleString('id-ID');
+        dom.syncCountpg2026.textContent = countPg.toLocaleString('id-ID');
         dom.syncCountKedokteran.textContent = countKed.toLocaleString('id-ID');
-        dom.badgeTabpg2026/2027.textContent = countPg.toLocaleString('id-ID');
+        dom.badgeTabpg2026.textContent = countPg.toLocaleString('id-ID');
         dom.badgeTabKedokteran.textContent = countKed.toLocaleString('id-ID');
 
         if (state.mode === 'PG_2026') {
-          dom.tabpg2026/2027.setAttribute('aria-selected', 'true');
-          dom.tabpg2026/2027.className = 'flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer bg-ymNavy-900 text-white shadow-sm';
+          dom.tabpg2026.setAttribute('aria-selected', 'true');
+          dom.tabpg2026.className = 'flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer bg-ymNavy-900 text-white shadow-sm';
 
           dom.tabKedokteran.setAttribute('aria-selected', 'false');
           dom.tabKedokteran.className = 'flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer text-slate-700 hover:text-emerald-800 hover:bg-white/80';
@@ -1269,8 +1269,8 @@
           dom.tabKedokteran.setAttribute('aria-selected', 'true');
           dom.tabKedokteran.className = 'flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer bg-ymTeal-700 text-white shadow-sm';
 
-          dom.tabpg2026/2027.setAttribute('aria-selected', 'false');
-          dom.tabpg2026/2027.className = 'flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer text-slate-700 hover:text-ymNavy-900 hover:bg-white/80';
+          dom.tabpg2026.setAttribute('aria-selected', 'false');
+          dom.tabpg2026.className = 'flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer text-slate-700 hover:text-ymNavy-900 hover:bg-white/80';
 
           dom.modeDescription.innerHTML = 'Menampilkan data terpisah dari sheet <span class="font-semibold text-emerald-700">Rumpun Kesehatan</span>.';
           dom.statModeLabel.textContent = 'Sheet Rumpun Kesehatan';
@@ -1480,7 +1480,7 @@
           return;
         }
 
-        const allItems = [...state.datapg2026/2027, ...state.dataKedokteran];
+        const allItems = [...state.datapg2026, ...state.dataKedokteran];
         const found = allItems.find((item) => item.id === id);
         if (!found) return;
 
@@ -1583,7 +1583,7 @@
           }
         });
 
-        dom.tabpg2026/2027.addEventListener('click', () => {
+        dom.tabpg2026.addEventListener('click', () => {
           if (state.mode !== 'PG_2026') {
             state.mode = 'PG_2026';
             state.visibleLimit = PAGE_SIZE;
