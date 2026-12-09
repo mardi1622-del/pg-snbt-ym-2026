@@ -203,6 +203,17 @@
 
         <!-- Header Actions -->
         <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+          <a
+            href="https://snpmb.id/utbk-snbt/daftar-ptn-snbt"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/30 text-xs sm:text-sm font-semibold text-sky-200 hover:text-white transition"
+            title="Cek daya tampung dan peminat resmi di portal SNPMB"
+          >
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+            <span>Daya Tampung SNPMB</span>
+          </a>
+
           <button
             type="button"
             id="refreshLiveBtn"
@@ -438,14 +449,26 @@
             </span>
           </div>
 
-          <button
-            type="button"
-            id="resetAllFiltersBtn"
-            class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-ymNavy-900 bg-slate-100 hover:bg-slate-200/80 px-3 py-1.5 rounded-lg transition cursor-pointer"
-          >
-            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-            <span>Reset Semua Filter</span>
-          </button>
+          <div class="flex flex-wrap items-center gap-2">
+            <a
+              href="https://sidata-ptn-snpmb.bppp.kemdikbud.go.id/ptn_sn.php"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 text-xs font-semibold text-sky-700 hover:text-sky-900 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-3 py-1.5 rounded-lg transition"
+            >
+              <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i>
+              <span>Sidata Peminat PTN</span>
+            </a>
+
+            <button
+              type="button"
+              id="resetAllFiltersBtn"
+              class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-ymNavy-900 bg-slate-100 hover:bg-slate-200/80 px-3 py-1.5 rounded-lg transition cursor-pointer"
+            >
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+              <span>Reset Semua Filter</span>
+            </button>
+          </div>
         </div>
       </section>
 
@@ -570,13 +593,29 @@
 
     <!-- Footer -->
     <footer class="bg-white border-t border-slate-200/80 py-5 mt-8">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
         <p class="font-medium text-slate-600">
           © <span id="currentYear">2026</span> <strong>Bimbel YM</strong> — Cek Passing Grade SNBT 2027 (Terhubung Live ke Google Sheets)
         </p>
-        <p>
-          Gunakan fitur Wishlist Target untuk menyalin hasil analisis ke WhatsApp Mentor Bimbel YM.
-        </p>
+        <div class="flex flex-wrap items-center gap-3">
+          <a
+            href="https://snpmb.id/utbk-snbt/daftar-ptn-snbt"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-semibold text-ymNavy-800 hover:text-ymTeal-700 underline underline-offset-2"
+          >
+            Daya Tampung Resmi SNPMB
+          </a>
+          <span class="text-slate-300">•</span>
+          <a
+            href="https://snpmb.id"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-semibold text-ymNavy-800 hover:text-ymTeal-700 underline underline-offset-2"
+          >
+            Portal SNPMB
+          </a>
+        </div>
       </div>
     </footer>
   </div>
@@ -612,13 +651,24 @@
 
       <!-- Modal Footer -->
       <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
-        <button
-          type="button"
-          id="clearAllTargetsBtn"
-          class="text-xs font-bold text-rose-600 hover:text-rose-700 hover:bg-rose-50 px-3 py-2 rounded-xl transition cursor-pointer"
-        >
-          Hapus Semua
-        </button>
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            id="clearAllTargetsBtn"
+            class="text-xs font-bold text-rose-600 hover:text-rose-700 hover:bg-rose-50 px-3 py-2 rounded-xl transition cursor-pointer"
+          >
+            Hapus Semua
+          </button>
+          <a
+            href="https://snpmb.id/utbk-snbt/daftar-ptn-snbt"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 text-xs font-bold text-sky-700 hover:text-sky-900 px-2.5 py-2 rounded-xl hover:bg-sky-50 transition"
+          >
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            <span>Cek Peminat di SNPMB</span>
+          </a>
+        </div>
 
         <div class="flex flex-wrap items-center gap-2">
           <button
@@ -805,7 +855,6 @@
         );
       }
 
-      // Pastikan item pada tab Rumpun Kesehatan hanya Kedokteran/sejenisnya, Kedokteran Gigi/sejenisnya, dan Psikologi
       function isAllowedRumpunKesehatanProdi(prodiName) {
         const upper = String(prodiName || '').toUpperCase();
         if (upper.includes('HEWAN')) return false;
