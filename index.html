@@ -851,7 +851,7 @@
       const ACCESS_CONFIG = {
         activePins: ['2027PTN'], // Bisa diisi lebih dari 1 PIN saat masa transisi batch, misal ['2027PTN', 'YMTO2027']
         batchTitle: 'Bimbel YM • Portal SNBT 2027',
-        periodLabel: 'Periode Akses: Try Out & Konsultasi SNBT 2027',
+        periodLabel: 'Periode Akses: Try Out & Konsultasi SNBT 2027 (s.d. 31 Desember 2026',
         expiryNote: 'Berlaku untuk siswa aktif Bimbel YM. Hubungi mentor/admin jika kode akses diperbarui.'
       };
 
@@ -1056,7 +1056,8 @@
             } else if (ch === ',') {
               currentRow.push(currentVal);
               currentVal = '';
-            } else if (ch === '' && nextCh === '
+            } else if (ch === '
+' && nextCh === '
 ') {
               currentRow.push(currentVal);
               rows.push(currentRow);
@@ -1064,7 +1065,8 @@
               currentVal = '';
               i++;
             } else if (ch === '
-' || ch === '') {
+' || ch === '
+') {
               currentRow.push(currentVal);
               rows.push(currentRow);
               currentRow = [];
